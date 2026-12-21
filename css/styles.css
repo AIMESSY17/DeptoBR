@@ -228,6 +228,10 @@ button:disabled { cursor: not-allowed; }
 .chips + .chips { margin-top: -10px; }
 @media (min-width: 768px) { .tienda--listado .chips { justify-content: flex-start; } }
 .tienda--listado .grilla { gap: 28px 12px; }
+/* Filtros de la categoría (uno por fila: Tipo, Material…), desde data/categorias.json */
+.subfiltros { display: flex; flex-direction: column; gap: 10px; margin-top: -10px; }
+.subfiltros[hidden] { display: none; }
+.subfiltros .chips { margin-top: 0; }
 .min { min-width: 0; }
 .min__btn {
   width: 100%; padding: 0; border: 0; background: none; text-align: left; color: var(--choco);

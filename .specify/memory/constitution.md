@@ -25,8 +25,8 @@ Se diseña a 390 px y se escala. Animaciones solo con transform/opacity. `prefer
 ## V. Contenido separado del código
 Productos, precios, stock, servicios, cursos, banners y contacto viven en `/data/*.json`. Sumar stock nunca requiere tocar HTML, CSS ni lógica.
 
-## VI. La clienta no administra nada
-Sin panel admin. El equipo carga el stock. Lo que pueda resolverse solo (stock, avisos de venta), se resuelve solo.
+## VI. Administración simple en /admin
+Productos (con fotos) y categorías/filtros se cargan desde el panel `/admin` (contraseña en `ADMIN_PASSWORD`). El panel escribe `data/*.json` e `img/productos/` en GitHub y Vercel publica solo. Mensajes sin jerga técnica. El resto del contenido (servicios, cursos, banners, contacto) lo sigue cargando el equipo en los JSON. Lo que pueda resolverse solo (stock, avisos de venta), se resuelve solo.
 
 ## VII. Secretos fuera del repo
 Credenciales solo en variables de entorno del hosting. Nunca en el código ni en GitHub.

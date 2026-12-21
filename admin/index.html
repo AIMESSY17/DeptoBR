@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Panel · DeptoBR</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Entrar -->
+  <main class="login" id="login" hidden>
+    <img class="login__logo" src="/img/logos/logo-completo.svg" alt="depto beauty room" width="200" height="85">
+    <form class="login__form" id="login-form">
+      <label class="campo__label" for="login-clave">Contraseña del panel</label>
+      <input class="campo__input" id="login-clave" type="password" autocomplete="current-password" required>
+      <p class="login__error" id="login-error" role="alert" hidden></p>
+      <button class="btn btn--pri" type="submit" id="login-btn">ENTRAR</button>
+    </form>
+  </main>
+
+  <!-- Panel -->
+  <div class="app" id="app" hidden>
+    <header class="top">
+      <div class="top__fila">
+        <img class="top__logo" src="/img/logos/logo-completo.svg" alt="DeptoBR" width="94" height="40">
+        <span class="top__titulo">Panel</span>
+        <a class="top__link" href="/" target="_blank" rel="noopener">Ver sitio</a>
+        <button class="top__link" type="button" id="salir">Salir</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Secciones del panel">
+        <button class="tabs__btn" type="button" role="tab" id="tab-productos" aria-controls="sec-productos" aria-selected="true">Productos</button>
+        <button class="tabs__btn" type="button" role="tab" id="tab-categorias" aria-controls="sec-categorias" aria-selected="false">Categorías</button>
+      </div>
+    </header>
+
+    <section class="sec" id="sec-productos" role="tabpanel" aria-labelledby="tab-productos">
+      <button class="btn btn--pri btn--ancho" type="button" id="nuevo-producto">+ NUEVO PRODUCTO</button>
+      <input class="campo__input buscador" id="buscar" type="search" placeholder="Buscar por nombre" aria-label="Buscar producto por nombre" autocomplete="off">
+      <ul class="lista" id="lista-productos" aria-live="polite"></ul>
+    </section>
+
+    <section class="sec" id="sec-categorias" role="tabpanel" aria-labelledby="tab-categorias" hidden>
+      <button class="btn btn--pri btn--ancho" type="button" id="nueva-categoria">+ NUEVA CATEGORÍA</button>
+      <div id="lista-categorias"></div>
+    </section>
+  </div>
+
+  <!-- Hoja de edición (producto o categoría) -->
+  <div class="velo" id="velo" hidden></div>
+  <div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo" hidden>
+    <div class="hoja__barra">
+      <button class="hoja__accion" type="button" id="hoja-cancelar">Cancelar</button>
+      <h2 class="hoja__titulo" id="hoja-titulo"></h2>
+      <button class="hoja__accion hoja__accion--pri" type="button" id="hoja-guardar">Guardar</button>
+    </div>
+    <form class="hoja__cuerpo" id="hoja-form" novalidate></form>
+  </div>
+
+  <!-- Aviso / pregunta -->
+  <div class="alerta" id="alerta" role="alertdialog" aria-modal="true" aria-labelledby="alerta-titulo" aria-describedby="alerta-texto" hidden>
+    <div class="alerta__caja">
+      <p class="alerta__titulo" id="alerta-titulo"></p>
+      <p class="alerta__texto" id="alerta-texto"></p>
+      <div class="alerta__botones">
+        <button class="btn btn--sec" type="button" id="alerta-no">Cancelar</button>
+        <button class="btn btn--pri" type="button" id="alerta-si">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

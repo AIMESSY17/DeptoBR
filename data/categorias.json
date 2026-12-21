@@ -1,0 +1,11 @@
+{
+  "categorias": [
+    { "id": "joyas", "nombre": "Joyas", "filtros": [
+        { "campo": "tipoJoya", "etiqueta": "Tipo", "opciones": [ "Aros", "Anillos", "Collares", "Dijes", "Ear Cuff", "Pulseras" ] },
+        { "campo": "material", "etiqueta": "Material", "opciones": [ "Acero dorado", "Acero blanco", "Acero común", "Fantasía" ] }
+    ]},
+    { "id": "lentes", "nombre": "Lentes", "filtros": [
+        { "campo": "tipo", "etiqueta": "Tipo", "opciones": [ "De sol", "De lectura" ] }
+    ]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "deptobr-web",
+  "private": true,
+  "description": "Sitio de DeptoBR (estático) + panel /admin con funciones de Vercel",
+  "scripts": {
+    "dev": "node scripts/servidor-local.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@octokit/rest": "^22.0.1",
+    "sharp": "^0.35.6"
+  }
+}
